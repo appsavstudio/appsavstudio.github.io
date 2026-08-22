@@ -111,6 +111,35 @@
   .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
   .card p { margin: 0; color: var(--muted); font-size: .93rem; }
 
+  /* ---------- screenshot gallery ---------- */
+  .shots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 232px;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 4px 4px 18px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shots figure { margin: 0; scroll-snap-align: start; }
+  .shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+  .shots figcaption {
+    margin-top: 12px;
+    font-size: .88rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 560px) { .shots { grid-auto-columns: 190px; gap: 14px; } }
+
   /* ---------- type chips ---------- */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
@@ -164,6 +193,7 @@
       AV Apps Studio
     </a>
     <nav class="navlinks">
+      <a href="#screens">Screens</a>
       <a href="#features">Features</a>
       <a href="#types">Code types</a>
       <a href="#privacy">Privacy</a>
@@ -195,6 +225,39 @@
     <p class="note">No account needed · Works offline · Your history stays on your device</p>
   </div>
 </div>
+
+<section class="alt" id="screens">
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <p class="section-sub">Real screens from the app — swipe or scroll to see more.</p>
+    <div class="shots">
+      <figure>
+        <img src="screenshots/home.png" alt="Home screen showing QR code categories" loading="lazy" width="540" height="1205">
+        <figcaption>Pick a type and start</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/form.png" alt="Email QR code form with address, subject and message fields" loading="lazy" width="540" height="1205">
+        <figcaption>A form built per type</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/result.png" alt="Generated QR code with export, share and favourite actions" loading="lazy" width="540" height="1205">
+        <figcaption>Export, share, or save it</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/customize.png" alt="Customize screen showing colour, shape and frame options" loading="lazy" width="540" height="1205">
+        <figcaption>Colours, shapes and frames</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/history.png" alt="History screen listing saved codes grouped by collection" loading="lazy" width="540" height="1205">
+        <figcaption>History and collections</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/widgets.jpg" alt="Two QR code widgets pinned to the Android home screen" loading="lazy" width="540" height="1205">
+        <figcaption>Widgets on your home screen</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
