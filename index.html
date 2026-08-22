@@ -3,55 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AV Apps Studio</title>
+<title>QR Code Scanner &amp; Generator — AV Apps Studio</title>
+<meta name="description" content="Create and scan QR codes and barcodes on your phone. 25 code types, offline scanning, custom colours and logos, home-screen widgets. Free on Android.">
+<meta property="og:title" content="QR Code Scanner &amp; Generator">
+<meta property="og:description" content="Create and scan QR codes and barcodes on your phone. Works offline. Free on Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://appsavstudio.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236366F1'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fb;
+    --fg: #14161c;
+    --muted: #5b6169;
+    --border: #e5e7eb;
+    --accent: #4D50BC;
+    --accent-2: #6366F1;
+    --accent-bg: #f4f4fd;
+    --shadow: 0 1px 2px rgba(16,18,32,.04), 0 8px 24px rgba(16,18,32,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1015; --surface:#16181f; --fg:#e9eaed; --muted:#a2a8b3;
+      --border:#262932; --accent:#8b8ef0; --accent-2:#7d80ee; --accent-bg:#1b1d33;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    padding: 3rem 1.25rem;
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #fff;
-    color: #1a1a1a;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 34rem; margin: 0 auto; }
-  h1 { font-size: 1.75rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
-  .tag { color: #666; margin: 0 0 2.5rem; }
-  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 2.5rem 0 .75rem; font-weight: 600; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: .6rem 0; border-bottom: 1px solid #ececec; }
-  a { color: #4D50BC; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  footer { margin-top: 3rem; font-size: .875rem; color: #888; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #121212; color: #e8e8e8; }
-    .tag, h2, footer { color: #999; }
-    li { border-bottom-color: #2a2a2a; }
-    a { color: #8b8fe8; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--accent); }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(10px);
   }
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 62px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); font-weight: 700; }
+  .brand svg { display: block; border-radius: 8px; }
+  .navlinks { display: flex; gap: 22px; font-size: .94rem; }
+  .navlinks a { color: var(--muted); text-decoration: none; }
+  .navlinks a:hover { color: var(--fg); }
+  @media (max-width: 620px) { .navlinks { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: var(--accent-bg); color: var(--accent);
+    font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.2vw, 3.1rem);
+    line-height: 1.12; margin: 20px 0 14px; letter-spacing: -.02em;
+  }
+  .hero p.lead {
+    font-size: clamp(1.02rem, 2.1vw, 1.18rem);
+    color: var(--muted); max-width: 620px; margin: 0 auto 30px;
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 13px 24px; border-radius: 12px;
+    text-decoration: none; font-weight: 650; font-size: .98rem;
+    border: 1px solid transparent; transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; box-shadow: var(--shadow); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+  .hero .note { margin-top: 18px; font-size: .87rem; color: var(--muted); }
+
+  /* ---------- section shell ---------- */
+  section { padding: 60px 0; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); margin: 0 0 10px; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); margin: 0 0 34px; max-width: 620px; }
+
+  /* ---------- feature grid ---------- */
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; box-shadow: var(--shadow);
+  }
+  section.alt .card { background: var(--bg); }
+  .card .ico {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent-bg); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 13px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+  /* ---------- type chips ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg);
+    font-size: .88rem; color: var(--fg);
+  }
+
+  /* ---------- privacy strip ---------- */
+  .privacy-box {
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; background: var(--bg); box-shadow: var(--shadow);
+  }
+  .privacy-box ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
+  .privacy-box li { margin-bottom: 8px; }
+  .privacy-box li strong { color: var(--fg); }
+
+  /* ---------- faq ---------- */
+  details {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px; background: var(--bg);
+  }
+  details summary { cursor: pointer; font-weight: 620; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 12px 0 0; color: var(--muted); font-size: .94rem; }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0; color: var(--muted); font-size: .9rem;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); text-decoration: none; margin-right: 18px; }
+  footer a:hover { color: var(--fg); text-decoration: underline; }
 </style>
 </head>
 <body>
-<main>
-  <h1>AV Apps Studio</h1>
-  <p class="tag">Mobile apps for Android and iOS.</p>
 
-  <h2>Apps</h2>
-  <ul>
-    <li>QR Code Generator &amp; Scanner</li>
-  </ul>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#6366F1"/>
+        <rect x="7" y="7" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="17" y="7" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="7" y="17" width="8" height="8" rx="2" fill="#fff"/>
+        <rect x="17" y="17" width="8" height="8" rx="2" fill="#fff" opacity=".55"/>
+      </svg>
+      AV Apps Studio
+    </a>
+    <nav class="navlinks">
+      <a href="#features">Features</a>
+      <a href="#types">Code types</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
 
-  <h2>Legal</h2>
-  <ul>
-    <li><a href="/privacy.html">Privacy Policy &amp; Terms of Use</a></li>
-  </ul>
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">Android · Free</span>
+    <h1>QR Code Scanner &amp; Generator</h1>
+    <p class="lead">
+      Scan any QR code or barcode with your camera, and create your own — Wi-Fi, contacts,
+      links, payments and more. Everything runs on your device, even without internet.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.appstudio.android.qrcodegenerator">
+        <svg width="17" height="18" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+          <path d="M1.6.6a1.4 1.4 0 0 0-.5 1.1v18.6c0 .45.18.84.5 1.1L11.7 11 1.6.6Z"/>
+          <path d="m15.3 7.3-3-1.7L3.2.35 15.3 7.3ZM15.3 14.7 3.2 21.65l9.1-5.25 3-1.7Z"/>
+          <path d="m16.4 8-3.6 3 3.6 3 3-1.7c.9-.5.9-1.8 0-2.3l-3-2Z"/>
+        </svg>
+        Get it on Google Play
+      </a>
+      <a class="btn btn-ghost" href="#features">See what it does</a>
+    </div>
+    <p class="note">No account needed · Works offline · Your history stays on your device</p>
+  </div>
+</div>
 
-  <h2>Contact</h2>
-  <ul>
-    <li><a href="mailto:appsavstudio@gmail.com">appsavstudio@gmail.com</a></li>
-  </ul>
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you need from a QR app</h2>
+    <p class="section-sub">Built to be quick for everyday scans, and flexible when you want a code that looks like yours.</p>
+    <div class="grid">
 
-  <footer>&copy; 2026 AV Apps Studio</footer>
-</main>
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h3>Fast camera scanning</h3>
+        <p>Point and it reads — QR codes and standard barcodes alike. You can also scan a code straight out of a photo in your gallery.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        </div>
+        <h3>25 code types</h3>
+        <p>Far beyond plain links — Wi-Fi networks, contact cards, calendar events, payments, social profiles and more, each with its own simple form.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </div>
+        <h3>Make it yours</h3>
+        <p>Change colours and gradients, round the corners, and drop a logo in the middle — pick from built-in brand icons or use your own image.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h3>Works offline</h3>
+        <p>Creating and scanning codes needs no internet connection at all. Nothing is uploaded to make a code work.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        </div>
+        <h3>Home-screen widgets</h3>
+        <p>Put your most-used codes right on the home screen, and start a scan in one tap from a widget or a quick-settings tile.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Careful with links</h3>
+        <p>A scan is checked before it opens — unsafe link types are blocked, and payment codes ask you to confirm first.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+        </div>
+        <h3>History &amp; favourites</h3>
+        <p>Every code you scan or create is saved so you can find it again, star the ones you keep coming back to, and clear the rest whenever you like.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>10 languages</h3>
+        <p>English, Hindi, Spanish, French, German, Portuguese, Russian, Japanese, Indonesian and Arabic — with full right-to-left support.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+        </div>
+        <h3>Share &amp; export</h3>
+        <p>Save a code as an image or send it straight to any app on your phone — ready to print, message, or stick on a poster.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="types">
+  <div class="wrap">
+    <h2>25 kinds of code</h2>
+    <p class="section-sub">Each type has a form built for it, so you fill in the fields and the code is generated correctly.</p>
+    <div class="chips">
+      <span class="chip">Text</span>
+      <span class="chip">Website link</span>
+      <span class="chip">Email</span>
+      <span class="chip">Phone</span>
+      <span class="chip">SMS</span>
+      <span class="chip">Wi-Fi</span>
+      <span class="chip">Contact card</span>
+      <span class="chip">Location</span>
+      <span class="chip">Calendar event</span>
+      <span class="chip">Payment</span>
+      <span class="chip">Menu</span>
+      <span class="chip">App store</span>
+      <span class="chip">File</span>
+      <span class="chip">Review</span>
+      <span class="chip">Crypto</span>
+      <span class="chip">Barcode</span>
+      <span class="chip">WhatsApp</span>
+      <span class="chip">Instagram</span>
+      <span class="chip">Facebook</span>
+      <span class="chip">LinkedIn</span>
+      <span class="chip">X</span>
+      <span class="chip">YouTube</span>
+      <span class="chip">TikTok</span>
+      <span class="chip">Spotify</span>
+      <span class="chip">Telegram</span>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Your codes stay on your phone</h2>
+    <p class="section-sub">We don't run a server that receives your codes, and we never log what's inside them.</p>
+    <div class="privacy-box">
+      <ul>
+        <li><strong>No account, ever.</strong> The app works the moment you open it — no sign-up, no email, no phone number.</li>
+        <li><strong>Nothing is uploaded.</strong> Codes are created and read entirely on your device, offline.</li>
+        <li><strong>Camera frames aren't kept.</strong> They're analysed on-device to find a code, then discarded — never recorded or sent anywhere.</li>
+        <li><strong>History is encrypted on your device.</strong> It's stored locally with a key from your device's secure keystore, and clearing history or uninstalling removes it.</li>
+        <li><strong>Ads and crash reports.</strong> To keep the app free it uses Google AdMob for ads and Firebase for anonymous usage stats and crash reports — never the contents of your codes.</li>
+      </ul>
+      <p style="margin:20px 0 0"><a href="privacy.html">Read the full Privacy Policy &amp; Terms of Use →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="section-sub">If something here doesn't answer it, email us — we read everything.</p>
+
+    <details>
+      <summary>Is the app free?</summary>
+      <p>Yes. The app is free to download and use, and it's supported by ads. You don't need an account or a subscription to create or scan codes.</p>
+    </details>
+
+    <details>
+      <summary>Does it need an internet connection?</summary>
+      <p>No. Generating and scanning codes works entirely offline. An internet connection is only used for things like loading ads.</p>
+    </details>
+
+    <details>
+      <summary>Why does it ask for camera permission?</summary>
+      <p>Only to scan codes. Camera frames are analysed on your device and are never recorded or uploaded. If you'd rather not grant it, you can still create codes and scan from a photo in your gallery.</p>
+    </details>
+
+    <details>
+      <summary>Do my scanned codes get uploaded anywhere?</summary>
+      <p>No. Your scan and generation history is stored only on your device, encrypted at rest. We have no server that receives it and no way to see it.</p>
+    </details>
+
+    <details>
+      <summary>Can I put my own logo on a code?</summary>
+      <p>Yes. In the customise screen you can set colours and corner styles, and add a logo — either one of the built-in brand icons or an image from your phone.</p>
+    </details>
+
+    <details>
+      <summary>How do I delete my data?</summary>
+      <p>Use "Clear history" in the app's settings to remove your saved codes, or uninstall the app to remove everything it stored on your device. Since nothing is kept on our side, that's all it takes.</p>
+    </details>
+
+    <details>
+      <summary>Is a code safe just because the app scanned it?</summary>
+      <p>No — a successful scan only means the code was read correctly, not that what it links to is genuine. The app blocks some unsafe link types and asks you to confirm payment links, but always check the recipient and amount in your own bank or payment app before approving anything.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap" style="text-align:center">
+    <h2>Get in touch</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto">
+      Bug reports, feature ideas, or anything about your privacy — write to us and we'll get back to you.
+    </p>
+    <a class="btn btn-primary" href="mailto:appsavstudio@gmail.com">appsavstudio@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 AV Apps Studio · Mobile apps for Android and iOS</div>
+    <div>
+      <a href="privacy.html">Privacy &amp; Terms</a>
+      <a href="mailto:appsavstudio@gmail.com">Support</a>
+      <a href="app-ads.txt">app-ads.txt</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
