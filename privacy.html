@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy & Terms of Use — QR Code Scanner & Generator</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5b6169;
+    --border: #e5e7eb;
+    --accent: #4D50BC;
+    --accent-bg: #f4f4fd;
+    --code-bg: #f6f7f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15161a; --fg:#e9eaed; --muted:#a2a8b3; --border:#2b2d33; --accent:#8b8ef0; --accent-bg:#1d1e3a; --code-bg:#1c1d22; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+  header {
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+  }
+  .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  nav.toc {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  nav.toc a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    text-decoration: none;
+    color: var(--fg);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  nav.toc a:first-child { border-right: 1px solid var(--border); }
+  nav.toc a:hover { background: var(--accent-bg); color: var(--accent); }
+
+  section { margin-top: 44px; }
+  section > h2:first-child { margin-top: 0; }
+  h2 {
+    font-size: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 40px 0 16px;
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin: 22px 0 8px;
+  }
+  p { margin: 10px 0; }
+  ul { margin: 10px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 600;
+  }
+  .callout {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 0.94rem;
+  }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .top-link {
+    font-size: 0.85rem;
+  }
+  @media (max-width: 480px) {
+    body { padding: 24px 16px 60px; }
+    h1 { font-size: 1.35rem; }
+    nav.toc { flex-direction: column; }
+    nav.toc a:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <h1>QR Code Scanner &amp; Generator</h1>
+  <p class="subtitle">Privacy Policy &amp; Terms of Use</p>
+  <p class="meta">Effective date: 22 August 2026 · Last updated: 22 August 2026</p>
+  <nav class="toc">
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#terms">Terms of Use</a>
+  </nav>
+</header>
+
+<section id="privacy">
+  <h2>Privacy Policy</h2>
+
+  <p>This Privacy Policy explains what information "QR Code Scanner &amp; Generator" (the "App"), published by AV Apps Studio ("we," "us," "our"), collects when you use the App, and how it is used. By using the App, you agree to this policy.</p>
+
+  <div class="callout">
+    <strong>In short:</strong> Creating codes, scanning them, and your history all happen on your device and stay there — we run no server that receives or stores your codes, and we never log what's inside them. To keep the App free, it uses Google AdMob for ads and Google Firebase for anonymous usage statistics and crash reports. Details below.
+  </div>
+
+  <h3>1. Information we do not collect</h3>
+  <p>We do not require an account to use the App. We do not collect your name, phone number, or postal address. The content you scan or generate (URLs, Wi-Fi credentials, contact cards, text, etc.) is processed entirely on your device and is never transmitted to us or stored on any server we operate.</p>
+  <p>QR code creation and scanning are performed on your device by components bundled inside the App — they do not require an internet connection and do not send your code content anywhere. The App works offline for generating and scanning codes.</p>
+
+  <h3>2. Permissions the App requests, and why</h3>
+  <table>
+    <tr><th>Permission</th><th>Purpose</th></tr>
+    <tr><td>Camera</td><td>To scan QR codes and barcodes. Camera frames are analyzed on-device (using Google's ML Kit barcode model) and are never recorded, stored, or uploaded.</td></tr>
+    <tr><td>Photos / Storage</td><td>To save QR codes you generate as images, and to let you pick an existing photo from your library to scan a code from it. We only access the specific image you choose or the image we create — the App does not browse your library.</td></tr>
+    <tr><td>Notifications</td><td>To send you optional in-app notifications, such as reminders or updates about your saved codes. Notifications are always optional — you can allow or deny them when asked, and change your choice at any time in your device settings. We do not use notifications for advertising, and declining them does not limit any feature of the App.</td></tr>
+  </table>
+  <p class="muted">The App does not request or use your device's location. A "Location" QR code type lets you type in coordinates or an address to encode into a QR code — that is text you enter, not your device's GPS position.</p>
+
+  <h3>3. Your scan and generation history</h3>
+  <p>The App keeps a history of the codes you've generated and scanned so you can find them again. This history is stored locally on your device only, encrypted at rest using a key held in your device's secure keystore. We cannot see it, and it is not synced to any server we control. Uninstalling the App, or using "Clear history" in the App, removes it.</p>
+  <p>If you add a home-screen widget or use a quick-settings shortcut, the App saves a small snapshot of the codes shown there to your device's local app storage, so the widget can display them without opening the App. This snapshot stays on your device and is removed when you remove the widget or uninstall the App.</p>
+
+  <h3>4. Sharing and exporting codes</h3>
+  <p>When you save or share a QR code — as an image, a vCard, or text — the App hands the file or text to your device's own share sheet, and you choose the destination (a messaging app, email, cloud storage, and so on). That destination is a third party governed by its own privacy policy. We do not receive a copy of what you share, and we have no control over what the receiving app does with it.</p>
+
+  <h3>5. Advertising</h3>
+  <p>The App may display ads served through Google AdMob to support free access to the App. AdMob and its partners may collect technical and advertising identifiers (such as your device's advertising ID) to serve and measure ads, and — where you consent — to personalize them.</p>
+  <ul>
+    <li>On iOS, the App asks for App Tracking Transparency permission before any tracking-based advertising occurs; you can decline this at any time in iOS Settings.</li>
+    <li>In the EEA, UK, and Switzerland, a consent dialog (Google's User Messaging Platform) lets you choose whether to allow personalized ads before any is shown.</li>
+    <li>Ad content is capped at a general ("G") content rating.</li>
+  </ul>
+
+  <h3>6. Analytics and crash reporting</h3>
+  <p>We use Google Firebase (Analytics and Crashlytics) to understand how the App is used in aggregate and to receive crash reports so we can fix bugs. This data is tied to an anonymous installation identifier, not to your name or contact details. Firebase Remote Config is used to deliver app configuration (such as which features are available) without publishing an app update.</p>
+  <div class="callout">
+    <strong>We never log the contents of your codes.</strong> Analytics records only non-identifying facts about an action — for example that a code was created, its general type (such as "website" or "Wi-Fi"), and whether it was scanned with the camera or from a photo. The actual text, link, password, or contact details inside a code are never included in analytics or crash reports.
+  </div>
+
+  <h3>7. Third-party services we use</h3>
+  <p>We do not sell your personal information. We share limited technical data only with the service providers listed below, only as needed for them to provide those services, and only to the extent described in this policy. Each is operated by Google LLC and handles data under its own privacy policy.</p>
+  <table>
+    <tr><th>Service</th><th>Used for</th><th>Privacy policy</th></tr>
+    <tr>
+      <td>Google AdMob</td>
+      <td>Displaying ads, including ad measurement and (with your consent) personalization</td>
+      <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></td>
+    </tr>
+    <tr>
+      <td>Google Firebase<br><span class="muted">Analytics, Crashlytics, Remote Config</span></td>
+      <td>Anonymous usage statistics, crash reports, and delivering app configuration</td>
+      <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td>
+    </tr>
+  </table>
+  <p class="muted">Google's overall privacy policy is available at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. We do not use any other advertising network, analytics provider, or tracking service.</p>
+
+  <h3>8. Data retention and deletion</h3>
+  <p>Because your QR history and settings live only on your device, you control their deletion directly: use "Clear history" in the App, revoke individual permissions in your device settings, or uninstall the App to remove all locally stored data. Aggregated analytics/crash data held by Firebase is retained and deleted according to Google's standard Firebase data retention settings.</p>
+
+  <h3>9. Children's privacy</h3>
+  <p>The App is not directed at children under 13 (or the minimum age required by your country), and we do not knowingly collect personal information from children. Ad content is set to a general audience rating.</p>
+
+  <h3>10. Security</h3>
+  <p>We use industry-standard measures to protect data handled by the App, including on-device encryption for your history using a key held in your device's secure keystore. No method of storage or transmission is 100% secure, but we work to protect your information.</p>
+
+  <h3>11. Your rights</h3>
+  <p>Depending on your location, you may have rights to access, correct, or delete personal data, and to object to or restrict certain processing (for example, personalized advertising, which you can control via the ad consent options described in Section 5, or your device's ad-tracking settings). Since we do not hold an account or server-side profile for you, most of these rights are already exercised directly on your device. For any other request, contact us using the details below.</p>
+
+  <h3>12. Changes to this policy</h3>
+  <p>We may update this Privacy Policy from time to time. Changes take effect when posted on this page, and the "Last updated" date above will reflect the latest revision. Continued use of the App after changes are posted means you accept the revised policy.</p>
+
+  <h3>13. Contact us</h3>
+  <p>Questions about this Privacy Policy? Email us at <a href="mailto:appsavstudio@gmail.com">appsavstudio@gmail.com</a>.</p>
+</section>
+
+<section id="terms">
+  <h2>Terms of Use</h2>
+
+  <p>These Terms of Use ("Terms") govern your use of "QR Code Scanner &amp; Generator" (the "App"), provided by AV Apps Studio ("we," "us," "our"). By downloading, installing, or using the App, you agree to these Terms. If you do not agree, please do not use the App.</p>
+
+  <h3>1. Using the App</h3>
+  <p>The App lets you generate QR codes and barcodes from information you provide, and scan/decode QR codes and barcodes using your device's camera or photo library. You are responsible for the content you choose to encode, share, or scan.</p>
+
+  <h3>2. Acceptable use</h3>
+  <p>You agree not to use the App to:</p>
+  <ul>
+    <li>generate or distribute codes that link to illegal, fraudulent, malicious, or infringing content;</li>
+    <li>attempt to reverse-engineer, decompile, or interfere with the App or its underlying services;</li>
+    <li>use the App in any way that violates applicable law.</li>
+  </ul>
+
+  <h3>3. Scanned content, payment codes, and third-party links</h3>
+  <p>The App is a tool that reads and creates QR codes/barcodes — it does not create, verify, endorse, or control the content encoded in any code. A code you scan or generate may contain a website link, a UPI/payment request, Wi-Fi credentials, or other content authored entirely by a third party.</p>
+  <p>The App is not a party to any transaction you initiate by scanning a payment code. Before paying, transferring money, or sharing sensitive information based on a scanned code, independently verify the recipient, amount, and destination through your banking or payment app. We are not responsible for misdirected payments, financial loss, fraud, or any other consequence resulting from a code you scanned, generated, or acted on — this is true even if the code was scanned or decoded correctly by the App; the risk lies in the underlying content, not in how the App read it.</p>
+
+  <div class="callout">
+    <strong>A successful scan is not a safety check.</strong> It means only that the App read the code correctly — not that the code, or wherever it leads, is genuine or safe. If a code opens a payment request, confirm the recipient and amount inside your own bank or payment app before approving anything.
+  </div>
+
+  <p>The App may include basic safety measures, such as blocking certain unsafe link types and asking you to confirm before opening a payment link. These are best-effort conveniences only, may not detect every threat, and are not a substitute for your own caution.</p>
+
+  <h3>4. Accuracy and your responsibility to check</h3>
+  <p>Codes can be damaged, low-quality, non-standard, tampered with, or partially obscured. The App may fail to read a code, or may read it incorrectly. You are responsible for confirming that any decoded information is correct before relying on or acting on it — particularly amounts, account numbers, payment identifiers, and links. Likewise, you are responsible for checking that any code you generate contains the information you intended before you print, share, display, or distribute it.</p>
+
+  <h3>5. The App does not handle money</h3>
+  <p>The App is a QR code and barcode utility. It is not a payment app. It does not send, receive, hold, transmit, process, or have any visibility into funds, and it is never a party to a transaction between you and anyone else. We are not a bank, payment system, payment processor, money transmitter, or financial institution, and the App does not provide financial, banking, legal, or other professional advice.</p>
+
+  <h3>6. No fees, and no refunds from us</h3>
+  <p>The App is currently provided free of charge, and we do not collect payments from you. We therefore cannot issue refunds or reverse any transaction. If you believe you have lost money after scanning a code, contact your bank or payment provider immediately and report it to the relevant authorities — because we are never part of the transaction, we have no ability to trace, freeze, reverse, or recover such payments. Any charge appearing on your statement did not come from us; it came from whoever you paid.</p>
+
+  <h3>7. Advertising</h3>
+  <p>The App may display third-party ads, as described in our <a href="#privacy">Privacy Policy</a>. We do not control and do not endorse advertised products, services, or advertisers, and any dealings you have with an advertiser are solely between you and them.</p>
+
+  <h3>8. Intellectual property</h3>
+  <p>The App, its design, logo, and underlying software are owned by us or our licensors and are protected by intellectual property laws. You retain all rights to the content you generate or scan using the App. We claim no ownership over the data you encode.</p>
+
+  <h3>9. Disclaimer of warranties</h3>
+  <p>The App is provided "as is" and "as available," without warranties of any kind, express or implied, including but not limited to merchantability, accuracy, reliability, uninterrupted availability, security, or fitness for a particular purpose. We do not warrant that the App will be error-free, that every code will be read correctly, or that any content reached through a code is safe or genuine.</p>
+
+  <h3>10. Limitation of liability</h3>
+  <p>To the maximum extent permitted by applicable law, we shall not be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages, or for any loss of money, funds, profits, data, goodwill, business, or opportunity, arising out of or relating to your use of the App. This includes, without limitation, any loss arising from:</p>
+  <ul>
+    <li>any payment you make, or fail to make, after scanning or generating a code — including payments to a fraudulent, incorrect, tampered-with, or unintended recipient;</li>
+    <li>any code that is misread, incorrectly decoded, incorrectly generated, or not read at all;</li>
+    <li>any website, application, network, or third party reached through a scanned code;</li>
+    <li>any content you or anyone else encodes, shares, or distributes using the App; or</li>
+    <li>any unauthorized access to your device, or loss of locally stored data.</li>
+  </ul>
+  <p>To the maximum extent permitted by applicable law, our total aggregate liability for all claims relating to the App shall not exceed the greater of (a) the total amount you actually paid us for the App in the twelve months before the claim, or (b) INR 1,000. Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited, including liability for fraud or for death or personal injury caused by negligence. Some jurisdictions do not allow certain exclusions or limitations, so parts of the above may not apply to you; in that case our liability is limited to the least extent permitted by law.</p>
+
+  <h3>11. Indemnity</h3>
+  <p>You agree to indemnify and hold harmless AV Apps Studio and its personnel from any claim, demand, loss, liability, or expense (including reasonable legal fees) brought by a third party and arising out of your misuse of the App, your breach of these Terms, or any code you generate, share, or distribute using the App — including any code that links to fraudulent, malicious, infringing, or unlawful content.</p>
+
+  <h3>12. Changes to the App or these Terms</h3>
+  <p>We may update, modify, or discontinue features of the App, and may revise these Terms from time to time. Continued use of the App after changes are posted constitutes acceptance of the revised Terms.</p>
+
+  <h3>13. Termination</h3>
+  <p>You may stop using the App at any time by uninstalling it. We may suspend or discontinue the App or any feature at our discretion.</p>
+
+  <h3>14. Governing law and jurisdiction</h3>
+  <p>These Terms are governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles.</p>
+  <p>Subject to the paragraph below, the courts at Durg, Chhattisgarh — being the District and Sessions Court, Durg, and the High Court of Chhattisgarh at Bilaspur — shall have exclusive jurisdiction over any dispute, claim, or proceeding arising out of or relating to the App or these Terms, and you consent to that jurisdiction and venue.</p>
+  <p class="muted">Nothing in this section limits any right you may have as a consumer to bring proceedings in the courts or consumer forums of the place where you reside or work, where the law of your country grants you that right and it cannot be waived by agreement — including under the Consumer Protection Act, 2019 in India.</p>
+
+  <h3>15. Contact us</h3>
+  <p>Questions about these Terms? Email us at <a href="mailto:appsavstudio@gmail.com">appsavstudio@gmail.com</a>.</p>
+</section>
+
+<footer>
+  <p>&copy; 2026 AV Apps Studio &middot; QR Code Scanner &amp; Generator</p>
+  <p class="top-link"><a href="#top">Back to top</a></p>
+</footer>
+
+</body>
+</html>
